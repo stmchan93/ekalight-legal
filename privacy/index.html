@@ -20,11 +20,11 @@
 </head>
 <body>
 <h1>Ekalight Privacy Policy</h1>
-<p class="updated">Effective date: August 12, 2026 &middot; Last updated: August 12, 2026</p>
+<p class="updated">Effective date: August 12, 2026 &middot; Last updated: November 30, 2026</p>
 <p>This policy supersedes the earlier Ekalight privacy policy (June 2026), which predates the social features described below.</p>
 
 <h2>1. Who we are</h2>
-<p><strong>Ekalight</strong> — operated by Stephen Chan, an individual sole proprietor doing business as Ekalight ("<strong>Ekalight</strong>", "<strong>we</strong>", "<strong>us</strong>") — runs the Ekalight mobile app (bundle identifier <code>com.ekalight.app</code>) and its backend services (the "<strong>Service</strong>"). We are the data controller for the personal data described here.</p>
+<p><strong>Ekalight</strong> — operated by <strong>Spotlight Card Show, LLC</strong>, doing business as Ekalight ("<strong>Ekalight</strong>", "<strong>we</strong>", "<strong>us</strong>") — runs the Ekalight mobile app (bundle identifier <code>com.ekalight.app</code>) and its backend services (the "<strong>Service</strong>"). We are the data controller for the personal data described here.</p>
 <p><strong>Contact:</strong> <a href="mailto:team@ekalight.com">team@ekalight.com</a><br>
 <strong>Postal address:</strong> available on written request to the email above.</p>
 <p>The Service is operated from the United States and is directed at users in the United States. We have not appointed an EU or UK representative or a Data Protection Officer.</p>
@@ -92,6 +92,18 @@
 </ul>
 <p>So: <strong>we do not store your photo, but we do send it to a third party to process it.</strong> If you are not comfortable with that, do not use this feature.</p>
 
+<h3>3.6a Ask Ekalight (AI chat)</h3>
+<p>When you use <strong>Ask Ekalight</strong>, the questions you type are sent to our servers and then to <strong>Anthropic</strong>, which runs a Claude model to answer them. To answer questions about your own cards, our servers also send Anthropic the relevant details from your account — for example the cards in your collection or watchlist, their prices, and the card page you asked from. Your email address is not sent.</p>
+<ul>
+<li>Your conversations (questions, answers, and any feedback you give on an answer) are <strong>stored with your account</strong> so you can see past chats, and are deleted when you delete your account.</li>
+<li>We count how many questions you ask each day to apply the daily limit for your plan.</li>
+<li>Answers to common, general questions (for example about a card's market) may be cached and reused for other users; a cached answer does not identify who asked.</li>
+<li>Under Anthropic's commercial API terms, inputs are not used to train Anthropic's models and are retained by Anthropic only for a limited period for trust-and-safety purposes.</li>
+</ul>
+
+<h3>3.6b Purchases and Ekalight Pro</h3>
+<p>If you subscribe to <strong>Ekalight Pro</strong>, the payment is processed by <strong>Apple</strong> or <strong>Google</strong>. <strong>We never receive your payment card details.</strong> We use <strong>RevenueCat</strong> to manage subscriptions: the app and RevenueCat exchange your account identifier (the same random account UUID described above, not your email) with the store's purchase records — the product you bought, purchase and renewal dates, trial status, store, country and currency, and price. RevenueCat then tells our servers whether your subscription is active. We store your subscription status, product, store, and expiry date with your account, and record subscription events (purchase, renewal, cancellation, billing problems) so the status stays correct. We also record which in-app features you tried that are part of Ekalight Pro, so we can understand what people want from it.</p>
+
 <h3>3.7 Analytics and crash reporting</h3>
 <p>We use <strong>PostHog</strong> (US region) for product analytics. This is what is and is not sent:</p>
 <p><strong>Sent as person properties:</strong> your <strong>display name</strong>, whether you have set a display name, whether admin tooling is enabled, whether labelling tooling is enabled, and how many authentication providers are linked to your account.</p>
@@ -145,10 +157,11 @@
 <tr><td><strong>Supabase</strong></td><td>Account and authentication data; profiles; posts, comments, likes, follows, DMs; moderation records</td><td>Authentication and primary social database</td></tr>
 <tr><td><strong>Google Cloud Platform</strong></td><td>Scan images, post images, avatar and cover images, transaction photos; our backend server and database</td><td>Hosting and storage</td></tr>
 <tr><td><strong>OpenAI</strong></td><td>The <strong>text</strong> of posts and comments, and the <strong>image bytes</strong> of images attached to posts</td><td>Automated content moderation (<code>omni-moderation-latest</code>)</td></tr>
-<tr><td><strong>Anthropic</strong></td><td>The photo you take in "Who's That Pokémon"</td><td>Determining your Pokémon lookalike (Claude vision model)</td></tr>
+<tr><td><strong>Anthropic</strong></td><td>The photo you take in "Who's That Pokémon"; the questions you ask in Ask Ekalight and the account details needed to answer them (Section 3.6a)</td><td>Determining your Pokémon lookalike (Claude vision model); answering Ask Ekalight questions</td></tr>
+<tr><td><strong>RevenueCat</strong></td><td>Your account UUID and your App Store / Google Play purchase records (Section 3.6b)</td><td>Managing Ekalight Pro subscriptions</td></tr>
 <tr><td><strong>PostHog</strong></td><td>Analytics events, device/app context, display name, account UUID, session replays (images and text inputs masked), crash reports</td><td>Product analytics and error tracking</td></tr>
 <tr><td><strong>Resend</strong></td><td>Your email address and the contents of authentication emails</td><td>Sending sign-up, verification, and password-reset emails, as the mail relay configured behind our authentication provider</td></tr>
-<tr><td><strong>Apple / Google</strong></td><td>Sign-in requests, if you use those methods</td><td>Authentication</td></tr>
+<tr><td><strong>Apple / Google</strong></td><td>Sign-in requests, if you use those methods; payments for Ekalight Pro, which they process under their own terms</td><td>Authentication; subscription billing</td></tr>
 </table>
 <p><strong>Card data providers.</strong> We obtain card catalogue, reference, and pricing data from <strong>Scrydex</strong>, <strong>PokemonPriceTracker</strong>, <strong>PriceCharting</strong>, and <strong>eBay</strong>, and currency exchange rates from the <strong>European Central Bank</strong>. These lookups are made by our servers and are keyed on card attributes — set, number, name, grade — or are bulk catalogue syncs. <strong>No user data, account identifier, or user content is sent to any of them.</strong> Our eBay access uses an application-level credential, not one tied to you.</p>
 <p><strong>TCGplayer</strong> receives nothing from our servers at all; we only use TCGplayer product identifiers as a key to join pricing data.</p>
@@ -198,6 +211,8 @@
 <tr><td>Analytics and session replays</td><td>Session replays are retained by PostHog for approximately 30 days; analytics events are retained for as long as we operate our analytics project</td></tr>
 <tr><td>Authentication audit logs (IP, user agent)</td><td>Retained by our authentication provider (Supabase) for a limited period under its own policies</td></tr>
 <tr><td>"Who's That Pokémon" photos</td><td><strong>Not retained by us at all</strong></td></tr>
+<tr><td>Ask Ekalight conversations and daily question counts</td><td>Until you delete your account (see Section 9)</td></tr>
+<tr><td>Subscription status and subscription events</td><td>Status: until you delete your account. RevenueCat and Apple/Google keep their own purchase records under their own policies, including after you delete your Ekalight account</td></tr>
 <tr><td>Waiting-list and access-grant email records</td><td>Retained while the invite/access gate operates, including after account deletion (see Section 9)</td></tr>
 <tr><td><strong>Database backups</strong></td><td>Our database is continuously replicated to backup storage for disaster recovery. Backups therefore contain a copy of your data as it was <strong>before</strong> you deleted it, for a short rolling window (measured in days) before they expire</td></tr>
 </table>
@@ -209,6 +224,7 @@
 <ul>
 <li>Your authentication record, which cascades to your profile, posts, comments, likes, follows, blocks, mutes, direct messages you sent, conversation memberships, and notifications.</li>
 <li>Your collection and holdings, sale records, transaction ledger, wishlist, card-view records, scan events, scan artifact records, and portfolio imports.</li>
+<li>Your Ask Ekalight conversations, feedback, and question counts, and your Ekalight Pro status. <strong>Deleting your account does not cancel an Ekalight Pro subscription</strong> — cancel it in your App Store or Google Play account.</li>
 <li><strong>Your stored image files</strong> — scan photographs and normalised crops, transaction photos, post images, and your avatar and cover images. The deletion sweep removes the files themselves, not just the records that point at them. For very large accounts the sweep is bounded per request; anything it could not reach is recorded and removed by us afterwards.</li>
 </ul>
 <p><strong>What is not deleted, and why:</strong></p>
@@ -243,10 +259,10 @@
 <p>We may update this policy. If we make a material change we will give reasonable notice — for example, in the app or by email — and update the "Last updated" date above.</p>
 
 <h2>14. Contact</h2>
-<p><strong>Ekalight</strong> (Stephen Chan, sole proprietor)<br>
+<p><strong>Ekalight</strong> (Spotlight Card Show, LLC)<br>
 Postal address available on written request to the email below.</p>
 <p>Email: <a href="mailto:team@ekalight.com"><strong>team@ekalight.com</strong></a></p>
 
-<p class="foot">Privacy Policy &middot; <a href="/terms/">Terms of Service</a> &middot; <a href="/delete-account/">Delete your account</a> &middot; Last updated Aug 12, 2026</p>
+<p class="foot">Privacy Policy &middot; <a href="/terms/">Terms of Service</a> &middot; <a href="/delete-account/">Delete your account</a> &middot; Last updated Nov 30, 2026</p>
 </body>
 </html>
